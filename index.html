@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Comercial – Designer Gráfico</title>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            width: 100%;
+            padding: 40px 20px;
+            text-align: center;
+            background: #1c1c1c;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* ===== CARROSSEL MAIOR ===== */
+        .carrossel-container {
+            max-width: 1400px; /* mais largo */
+            height: 80vh;       /* quase a tela inteira */
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .carrossel {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+        }
+
+        .carrossel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* imagem cobre toda a área */
+            display: none;
+        }
+
+        .carrossel img.ativo {
+            display: block;
+        }
+
+        /* ===== SETAS ===== */
+        .seta {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 16px 22px;
+            background: rgba(28, 28, 28, 0.65);
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            border-radius: 10px;
+            user-select: none;
+        }
+
+        .seta:hover {
+            background: rgba(28, 28, 28, 0.9);
+        }
+
+        .seta.esquerda { left: 20px; }
+        .seta.direita { right: 20px; }
+
+        /* ===== INDICADORES ===== */
+        .indicadores {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .indicadores span {
+            height: 14px;
+            width: 14px;
+            background: #1c1c1c;
+            display: inline-block;
+            border-radius: 50%;
+            cursor: pointer;
+            margin: 0 5px;
+            opacity: 0.4;
+            transition: 0.3s;
+        }
+
+        .indicadores .ativo {
+            background: #0066ff;
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>Apresentação Comercial</h1>
+        <p>Design Gráfico • Identidade Visual • Branding</p>
+    </header>
+
+    <!-- ===== CARROSSEL ===== -->
+    <div class="carrossel-container">
+        
+        <div class="carrossel">
+            <img src="img/1 m.jpg" class="ativo">
+            <img src="img/1.jpg">
+            <img src="img/3.jpg">
+            <img src="img/4.jpg">
+            <img src="img/5.jpg">
+            <img src="img/6.jpg">
+            <img src="img/final contact.jpg">
+        </div>
+
+        <!-- Setas -->
+        <div class="seta esquerda" onclick="voltar()">&#10094;</div>
+        <div class="seta direita" onclick="avancar()">&#10095;</div>
+
+        <!-- Indicadores -->
+        <div class="indicadores"></div>
+
+    </div>
+
+    <script>
+        let indice = 0;
+        const imagens = document.querySelectorAll('.carrossel img');
+        const indicadoresContainer = document.querySelector('.indicadores');
+
+        // Criar indicadores automaticamente
+        imagens.forEach((_, i) => {
+            const indicador = document.createElement('span');
+            indicador.onclick = () => mostrarImagem(i);
+            indicadoresContainer.appendChild(indicador);
+        });
+
+        const indicadores = document.querySelectorAll('.indicadores span');
+
+        function atualizarCarrossel() {
+            imagens.forEach(img => img.classList.remove('ativo'));
+            indicadores.forEach(dot => dot.classList.remove('ativo'));
+
+            imagens[indice].classList.add('ativo');
+            indicadores[indice].classList.add('ativo');
+        }
+
+        function mostrarImagem(i) {
+            indice = i;
+            atualizarCarrossel();
+        }
+
+        function avancar() {
+            indice = (indice + 1) % imagens.length;
+            atualizarCarrossel();
+        }
+
+        function voltar() {
+            indice = (indice - 1 + imagens.length) % imagens.length;
+            atualizarCarrossel();
+        }
+
+        atualizarCarrossel();
+    </script>
+
+</body>
+</html>
